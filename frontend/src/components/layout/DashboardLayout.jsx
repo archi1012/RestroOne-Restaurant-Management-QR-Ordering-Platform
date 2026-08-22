@@ -23,10 +23,10 @@ const DashboardLayout = ({ children }) => {
   return (
     <div className="flex h-screen overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-60 bg-card border-r border-white/10 flex flex-col">
-        <div className="p-5 border-b border-white/10">
-          <h1 className="text-xl font-bold text-brand-500">RestroOne</h1>
-          <p className="text-xs text-gray-400 mt-1 truncate">{user?.restaurant?.name || 'Super Admin'}</p>
+      <aside className="w-60 bg-sidebar-bg border-r border-sidebar-border flex flex-col">
+        <div className="p-5 border-b border-sidebar-border">
+          <h1 className="text-xl font-bold text-sidebar-activeText">RestroOne</h1>
+          <p className="text-xs text-sidebar-muted mt-1 truncate">{user?.restaurant?.name || 'Super Admin'}</p>
         </div>
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {navItems
@@ -35,7 +35,11 @@ const DashboardLayout = ({ children }) => {
               <NavLink
                 key={to} to={to} end={to === '/dashboard'}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${isActive ? 'bg-brand-500/20 text-brand-400' : 'text-gray-400 hover:text-white hover:bg-white/5'}`
+                  `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                    isActive
+                      ? 'bg-sidebar-active text-sidebar-activeText'
+                      : 'text-sidebar-muted hover:text-sidebar-activeText hover:bg-sidebar-active/50'
+                  }`
                 }
               >
                 <Icon className="w-5 h-5" />
@@ -43,12 +47,12 @@ const DashboardLayout = ({ children }) => {
               </NavLink>
             ))}
         </nav>
-        <div className="p-3 border-t border-white/10">
+        <div className="p-3 border-t border-sidebar-border">
           <div className="px-3 py-2 mb-1">
-            <p className="text-sm font-medium truncate">{user?.name}</p>
-            <p className="text-xs text-gray-400 capitalize">{user?.role?.replace('_', ' ')}</p>
+            <p className="text-sm font-medium text-sidebar-activeText truncate">{user?.name}</p>
+            <p className="text-xs capitalize" style={{ color: '#B9ADB3' }}>{user?.role?.replace('_', ' ')}</p>
           </div>
-          <button onClick={handleLogout} className="flex items-center gap-3 w-full px-3 py-2 text-sm text-gray-400 hover:text-red-400 rounded-lg transition-colors">
+          <button onClick={handleLogout} className="flex items-center gap-3 w-full px-3 py-2 text-sm text-sidebar-muted hover:text-badge-errorText rounded-lg transition-colors">
             <ArrowRightOnRectangleIcon className="w-5 h-5" />
             Logout
           </button>

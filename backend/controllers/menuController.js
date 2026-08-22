@@ -1,6 +1,10 @@
 import MenuItem from '../models/MenuItem.js';
+import Restaurant from '../models/Restaurant.js';
 
 export const getMenu = async (req, res) => {
+  const restaurant = await Restaurant.findById(req.params.restaurantId).select('status');
+  if (!restaurant) return res.status(404).json({ message: 'Restaurant not found' });
+  if (restaurant.status !== 'approved') return res.status(403).json({ message: 'Restaurant is unavailable' });
   const items = await MenuItem.find({ restaurant: req.params.restaurantId });
   res.json(items);
 };

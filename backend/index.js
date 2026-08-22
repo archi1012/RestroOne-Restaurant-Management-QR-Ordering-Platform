@@ -13,6 +13,7 @@ import orderRoutes from './routes/orderRoutes.js';
 import tableRoutes from './routes/tableRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import orderStatusRoutes from './routes/orderStatusRoutes.js';
+import customerRoutes from './routes/customerRoutes.js';
 
 await connectDB();
 
@@ -37,6 +38,7 @@ app.use('/api/restaurants/:restaurantId/orders', orderRoutes);
 app.use('/api/restaurants/:restaurantId/tables', tableRoutes);
 app.use('/api/restaurants/:restaurantId/dashboard', dashboardRoutes);
 app.use('/api/orders', orderStatusRoutes);
+app.use('/api/customers', customerRoutes);
 
 // Global error handler
 app.use((err, _req, res, _next) => {

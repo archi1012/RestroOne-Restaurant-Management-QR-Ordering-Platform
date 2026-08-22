@@ -25,20 +25,20 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="min-h-screen bg-surface flex items-center justify-center p-4">
       <div className="card w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-brand-500">RestroOne</h1>
-          <p className="text-gray-400 mt-2">Sign in to your account</p>
+          <h1 className="text-3xl font-bold text-brand">RestroOne</h1>
+          <p className="text-muted mt-2">Sign in to your account</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Email</label>
+            <label className="block text-sm text-muted mb-1">Email</label>
             <input className="input" type="email" placeholder="you@example.com"
               value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Password</label>
+            <label className="block text-sm text-muted mb-1">Password</label>
             <input className="input" type="password" placeholder="••••••••"
               value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
           </div>
@@ -46,9 +46,9 @@ const Login = () => {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
-        <p className="text-center text-sm text-gray-400 mt-6">
+        <p className="text-center text-sm text-muted mt-6">
           Don't have an account?{' '}
-          <Link to="/register" className="text-brand-400 hover:text-brand-300">Register</Link>
+          <Link to="/register" className="text-brand hover:text-brand-hover font-medium">Register</Link>
         </p>
       </div>
     </div>

@@ -16,46 +16,56 @@ const sendToken = (user, res, statusCode = 200) => {
   });
 };
 
-// POST /api/auth/register  (customer or restaurant_admin)
-export const register = async (req, res) => {
+// POST /api/auth/customer/register — customers only, public
+export const customerRegister = async (req, res) => {
   try {
-    const { name, email, password, role, restaurantName, restaurantEmail, phone, address } = req.body;
-
+    const { name, email, password } = req.body;
     if (await User.findOne({ email }))
       return res.status(400).json({ message: 'Email already registered' });
-
-    const allowedRoles = ['customer', 'restaurant_admin'];
-    const userRole = allowedRoles.includes(role) ? role : 'customer';
-
-    const user = await User.create({ name, email, password, role: userRole });
-
-    if (userRole === 'restaurant_admin') {
-      const restaurant = await Restaurant.create({
-        name: restaurantName || name + "'s Restaurant",
-        owner: user._id,
-        email: restaurantEmail || email,
-        phone,
-        address,
-      });
-      user.restaurant = restaurant._id;
-      await user.save();
-    }
-
+    const user = await User.create({ name, email, password, role: 'customer' });
     sendToken(user, res, 201);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-// POST /api/auth/login
-export const login = async (req, res) => {
+// POST /api/auth/customer/login — customers only
+export const customerLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email }).populate('restaurant');
+    const user = await User.findOne({ email, role: 'customer' });
     if (!user || !(await user.matchPassword(password)))
       return res.status(401).json({ message: 'Invalid credentials' });
-    if (!user.isActive)
-      return res.status(403).json({ message: 'Account is deactivated' });
+    if (!user.isActive) return res.status(403).json({ message: 'Account is deactivated' });
+    sendToken(user, res);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// POST /api/auth/employee/login — staff + restaurant_admin only, no self-registration
+export const employeeLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const user = await User.findOne({ email, role: { $in: ['restaurant_admin', 'staff'] } }).populate('restaurant');
+    if (!user || !(await user.matchPassword(password)))
+      return res.status(401).json({ message: 'Invalid credentials' });
+    if (!user.isActive) return res.status(403).json({ message: 'Account is deactivated' });
+    if (!user.restaurant) return res.status(403).json({ message: 'No restaurant assigned to this account' });
+    sendToken(user, res);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// POST /api/auth/admin/login — super_admin only, separate endpoint
+export const adminLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const user = await User.findOne({ email, role: 'super_admin' });
+    if (!user || !(await user.matchPassword(password)))
+      return res.status(401).json({ message: 'Invalid credentials' });
+    if (!user.isActive) return res.status(403).json({ message: 'Account is deactivated' });
     sendToken(user, res);
   } catch (err) {
     res.status(500).json({ message: err.message });

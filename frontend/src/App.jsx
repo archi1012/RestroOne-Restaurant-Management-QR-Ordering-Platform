@@ -5,8 +5,11 @@ import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ui/ProtectedRoute';
 import DashboardLayout from './components/layout/DashboardLayout';
 
-import Login from './pages/auth/Login';
+import EntryChoice from './pages/auth/EntryChoice';
 import Register from './pages/auth/Register';
+import CustomerLogin from './pages/auth/CustomerLogin';
+import EmployeeLogin from './pages/auth/EmployeeLogin';
+import RestaurantEntry from './pages/customer/RestaurantEntry';
 import Dashboard from './pages/dashboard/Dashboard';
 import MenuManagement from './pages/menu/MenuManagement';
 import OrderManagement from './pages/orders/OrderManagement';
@@ -24,7 +27,7 @@ const DashboardWrapper = ({ children }) => (
 
 const RootRedirect = () => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="flex items-center justify-center h-screen"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-brand-500" /></div>;
+  if (loading) return <div className="flex items-center justify-center h-screen bg-surface"><div className="animate-spin rounded-full h-10 w-10 border-t-2 border-brand" /></div>;
   if (user?.role === 'super_admin') return <Navigate to="/admin" replace />;
   if (user?.role === 'customer') return <Navigate to="/login" replace />;
   if (user) return <Navigate to="/dashboard" replace />;
@@ -33,10 +36,13 @@ const RootRedirect = () => {
 
 const App = () => (
   <>
-    <Toaster position="top-right" toastOptions={{ style: { background: '#16213e', color: '#fff', border: '1px solid rgba(255,255,255,0.1)' } }} />
+    <Toaster position="top-right" toastOptions={{ style: { background: '#F1EAE3', color: '#2E2A27', border: '1px solid #E4DAD0' } }} />
     <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<EntryChoice />} />
+      <Route path="/customer/login" element={<CustomerLogin />} />
+      <Route path="/customer/register" element={<Register />} />
+      <Route path="/restaurant/login" element={<EmployeeLogin />} />
+      <Route path="/super-admin/login" element={<EmployeeLogin admin />} />
 
       <Route path="/dashboard" element={<DashboardWrapper><Dashboard /></DashboardWrapper>} />
       <Route path="/dashboard/menu" element={<DashboardWrapper><MenuManagement /></DashboardWrapper>} />
@@ -45,8 +51,11 @@ const App = () => (
 
       <Route path="/admin" element={<ProtectedRoute roles={['super_admin']}><SuperAdmin /></ProtectedRoute>} />
 
-      <Route path="/menu/:restaurantId" element={<CustomerMenu />} />
-      <Route path="/menu/:restaurantId/cart" element={<Cart />} />
+      <Route path="/r/:restaurantId" element={<RestaurantEntry />} />
+      <Route path="/r/:restaurantId/table/:tableId" element={<RestaurantEntry />} />
+      <Route path="/restaurant/:restaurantId" element={<CustomerMenu />} />
+      <Route path="/restaurant/:restaurantId/menu" element={<CustomerMenu />} />
+      <Route path="/restaurant/:restaurantId/cart" element={<Cart />} />
       <Route path="/order-status/:orderId" element={<OrderStatus />} />
 
       <Route path="/" element={<RootRedirect />} />

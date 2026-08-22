@@ -1,14 +1,14 @@
 const colors = {
-  pending:   'bg-yellow-500/20 text-yellow-400',
-  preparing: 'bg-blue-500/20 text-blue-400',
-  ready:     'bg-green-500/20 text-green-400',
-  served:    'bg-purple-500/20 text-purple-400',
-  paid:      'bg-gray-500/20 text-gray-400',
-  cancelled: 'bg-red-500/20 text-red-400',
+  pending:   'bg-badge-warningBg text-badge-warningText',
+  preparing: 'bg-badge-infoBg text-badge-infoText',
+  ready:     'bg-badge-successBg text-badge-successText',
+  served:    'bg-badge-infoBg text-badge-infoText',
+  paid:      'bg-border text-muted',
+  cancelled: 'bg-badge-errorBg text-badge-errorText',
 };
 
 const StatusBadge = ({ status }) => (
-  <span className={`badge ${colors[status] || 'bg-gray-500/20 text-gray-400'}`}>
+  <span className={`badge ${colors[status] || 'bg-border text-muted'}`}>
     {status}
   </span>
 );

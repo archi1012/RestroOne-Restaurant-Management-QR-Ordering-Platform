@@ -12,6 +12,7 @@ const restaurantSchema = new mongoose.Schema({
   plan: { type: String, enum: ['free', 'basic', 'pro'], default: 'free' },
   taxRate: { type: Number, default: 0 }, // percentage
   currency: { type: String, default: 'INR' },
+  qrCode: String,
 }, { timestamps: true });
 
 export default mongoose.model('Restaurant', restaurantSchema);

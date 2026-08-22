@@ -19,19 +19,17 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  const login = async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
+  const authenticate = async (path, payload) => {
+    const { data } = await api.post(path, payload);
     localStorage.setItem('token', data.token);
     setUser(data.user);
     return data.user;
   };
 
-  const register = async (payload) => {
-    const { data } = await api.post('/auth/register', payload);
-    localStorage.setItem('token', data.token);
-    setUser(data.user);
-    return data.user;
-  };
+  const customerLogin = (email, password) => authenticate('/auth/customer/login', { email, password });
+  const customerRegister = (payload) => authenticate('/auth/customer/register', payload);
+  const employeeLogin = (email, password) => authenticate('/auth/employee/login', { email, password });
+  const adminLogin = (email, password) => authenticate('/auth/admin/login', { email, password });
 
   const logout = () => {
     localStorage.removeItem('token');
@@ -39,7 +37,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, customerLogin, customerRegister, employeeLogin, adminLogin, logout }}>
       {children}
     </AuthContext.Provider>
   );

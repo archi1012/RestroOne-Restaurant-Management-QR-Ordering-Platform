@@ -6,11 +6,19 @@ export const getTables = async (req, res) => {
   res.json(tables);
 };
 
+// Public QR context lookup. It verifies that the table really belongs to the URL restaurant.
+export const getTableContext = async (req, res) => {
+  const table = await Table.findOne({ _id: req.params.tableId, restaurant: req.params.restaurantId });
+  if (!table) return res.status(404).json({ message: 'Table not found for this restaurant' });
+  res.json(table);
+};
+
 export const createTable = async (req, res) => {
   const { number, capacity } = req.body;
-  const menuUrl = `${process.env.CLIENT_URL}/menu/${req.params.restaurantId}?table=${number}`;
-  const qrCode = await QRCode.toDataURL(menuUrl);
-  const table = await Table.create({ restaurant: req.params.restaurantId, number, capacity, qrCode });
+  const menuUrl = `${process.env.CLIENT_URL}/r/${req.params.restaurantId}/table/PLACEHOLDER`;
+  const table = await Table.create({ restaurant: req.params.restaurantId, number, capacity });
+  table.qrCode = await QRCode.toDataURL(menuUrl.replace('PLACEHOLDER', table._id));
+  await table.save();
   res.status(201).json(table);
 };
 
