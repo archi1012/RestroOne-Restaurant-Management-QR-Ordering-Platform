@@ -16,14 +16,14 @@ A full-stack MERN SaaS for restaurant management with POS, QR ordering, real-tim
 
 ```
 /
-├── client/          # React frontend (Vite)
+├── frontend/        # React frontend (Vite)
 │   └── src/
 │       ├── api/         # Axios instance
 │       ├── context/     # AuthContext, CartContext
 │       ├── hooks/       # useSocket
 │       ├── components/  # Layout, UI components
 │       └── pages/       # auth, dashboard, menu, orders, tables, customer, superadmin
-└── server/          # Express backend
+└── backend/         # Express backend
     ├── config/      # MongoDB connection
     ├── controllers/ # auth, restaurant, menu, order, table, dashboard
     ├── middleware/  # JWT auth, RBAC, validation
@@ -79,7 +79,7 @@ GET    /api/orders/:orderId                     (customer — own orders)
 ### 1. Backend
 
 ```bash
-cd server
+cd backend
 # Edit .env — set MONGO_URI and JWT_SECRET
 npm install
 npm run dev
@@ -88,7 +88,7 @@ npm run dev
 ### 2. Frontend
 
 ```bash
-cd client
+cd frontend
 # Edit .env if backend runs on a different port
 npm install
 npm run dev
